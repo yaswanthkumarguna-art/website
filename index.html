@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Annamacharya Online Admission Portal - Apply for B.Tech programs in CSE, AI, ECE, EEE, Mechanical, and Civil Engineering. Merit-based admissions with scholarship opportunities.">
+    <meta name="keywords"
+        content="engineering college, admission portal, B.Tech, online application, EAMCET, JEE Main, engineering programs">
+    <title>Annamacharya Admission Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="header-container">
+            <a href="#home" class="logo" id="logo-link">
+                <img src="images/logo.jpg" alt="Annamacharya University Logo"
+                    style="height: 44px; width: 44px; object-fit: contain; border-radius: 50%;">
+                <div class="logo-text">
+                    <span class="logo-title" style="font-size: 16px;">Annamacharya</span>
+                    <span class="logo-sub">University</span>
+                </div>
+            </a>
+            <nav class="nav" id="main-nav">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#courses" class="nav-link" data-page="courses">Courses</a>
+                <a href="#admission" class="nav-link" data-page="admission">Admission Process</a>
+                <a href="#apply" class="nav-link nav-cta" data-page="apply">Apply Now</a>
+                <a href="#status" class="nav-link" data-page="status">Application Status</a>
+                <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-login" id="btn-login-header" onclick="App.showModal('login')">
+                    <i class="fas fa-user"></i> Login
+                </button>
+                <button class="hamburger" id="hamburger" onclick="App.toggleMobileNav()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" onclick="App.toggleMobileNav()"></div>
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-header">
+            <span>Menu</span>
+            <button onclick="App.toggleMobileNav()"><i class="fas fa-times"></i></button>
+        </div>
+        <a href="#home" class="mobile-nav-link" data-page="home" onclick="App.toggleMobileNav()">
+            <i class="fas fa-home"></i> Home
+        </a>
+        <a href="#courses" class="mobile-nav-link" data-page="courses" onclick="App.toggleMobileNav()">
+            <i class="fas fa-book"></i> Courses
+        </a>
+        <a href="#admission" class="mobile-nav-link" data-page="admission" onclick="App.toggleMobileNav()">
+            <i class="fas fa-clipboard-list"></i> Admission Process
+        </a>
+        <a href="#apply" class="mobile-nav-link" data-page="apply" onclick="App.toggleMobileNav()">
+            <i class="fas fa-edit"></i> Apply Now
+        </a>
+        <a href="#status" class="mobile-nav-link" data-page="status" onclick="App.toggleMobileNav()">
+            <i class="fas fa-search"></i> Application Status
+        </a>
+        <a href="#contact" class="mobile-nav-link" data-page="contact" onclick="App.toggleMobileNav()">
+            <i class="fas fa-envelope"></i> Contact
+        </a>
+        <div class="mobile-nav-divider"></div>
+        <a href="javascript:void(0)" class="mobile-nav-link" onclick="App.showModal('login'); App.toggleMobileNav();">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a href="javascript:void(0)" class="mobile-nav-link"
+            onclick="App.showModal('register'); App.toggleMobileNav();">
+            <i class="fas fa-user-plus"></i> Register
+        </a>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+        <!-- Pages rendered here by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="main-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="images/logo.jpg" alt="Annamacharya University Logo"
+                            style="height: 32px; width: 32px; border-radius: 50%;">
+                        <span>Annamacharya University</span>
+                    </div>
+                    <p class="footer-desc">Empowering future engineers with quality education, innovative research, and
+                        industry-ready skills since 1995.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#admission">Admission Process</a></li>
+                        <li><a href="#apply">Apply Now</a></li>
+                        <li><a href="#status">Application Status</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#courses">Computer Science (CSE)</a></li>
+                        <li><a href="#courses">AI & Data Science</a></li>
+                        <li><a href="#courses">Electronics (ECE)</a></li>
+                        <li><a href="#courses">Electrical (EEE)</a></li>
+                        <li><a href="#courses">Mechanical</a></li>
+                        <li><a href="#courses">Civil</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> NH-65, Warangal Road, Hyderabad, Telangana - 500075
+                        </li>
+                        <li><i class="fas fa-phone"></i> +91 40 2345 6789</li>
+                        <li><i class="fas fa-envelope"></i> admissions@srce.edu.in</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sat: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Annamacharya University. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <button class="modal-close" onclick="App.closeModal('login')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-user-circle"></i></div>
+                <h2>Student Login</h2>
+                <p>Access your admission portal account</p>
+            </div>
+            <form id="form-login" onsubmit="App.handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <div class="form-check">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="javascript:void(0)">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Login <i class="fas fa-arrow-right"></i></button>
+                <div class="modal-footer-text">
+                    Don't have an account? <a href="javascript:void(0)"
+                        onclick="App.switchModal('login','register')">Register here</a>
+                </div>
+                <div class="modal-divider"><span>or</span></div>
+                <button type="button" class="btn-admin-login" onclick="App.switchModal('login','admin-login')">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="modal-register">
+        <div class="modal">
+            <button class="modal-close" onclick="App.closeModal('register')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-user-plus"></i></div>
+                <h2>Create Account</h2>
+                <p>Register to start your admission application</p>
+            </div>
+            <form id="form-register" onsubmit="App.handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="reg-email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Mobile Number</label>
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="reg-phone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}"
+                            required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="reg-password" placeholder="Create a password (min 6 chars)"
+                            minlength="6" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="reg-confirm" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Register <i class="fas fa-arrow-right"></i></button>
+                <div class="modal-footer-text">
+                    Already have an account? <a href="javascript:void(0)"
+                        onclick="App.switchModal('register','login')">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div class="modal-overlay" id="modal-otp">
+        <div class="modal modal-sm">
+            <button class="modal-close" onclick="App.closeModal('otp')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon modal-icon-success"><i class="fas fa-shield-alt"></i></div>
+                <h2>OTP Verification</h2>
+                <p>Enter the 6-digit code sent to your mobile</p>
+            </div>
+            <form id="form-otp" onsubmit="App.handleOTP(event)">
+                <div class="otp-inputs" id="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-box" data-index="0" oninput="App.otpInput(this)"
+                        onkeydown="App.otpKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-box" data-index="1" oninput="App.otpInput(this)"
+                        onkeydown="App.otpKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-box" data-index="2" oninput="App.otpInput(this)"
+                        onkeydown="App.otpKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-box" data-index="3" oninput="App.otpInput(this)"
+                        onkeydown="App.otpKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-box" data-index="4" oninput="App.otpInput(this)"
+                        onkeydown="App.otpKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-box" data-index="5" oninput="App.otpInput(this)"
+                        onkeydown="App.otpKeydown(event, this)">
+                </div>
+                <p class="otp-timer" id="otp-timer">Resend OTP in <span id="otp-countdown">30</span>s</p>
+                <button type="submit" class="btn-primary btn-full">Verify OTP <i class="fas fa-check"></i></button>
+                <button type="button" class="btn-link" id="btn-resend-otp" onclick="App.resendOTP()"
+                    style="display:none">Resend OTP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="modal-admin-login">
+        <div class="modal modal-sm">
+            <button class="modal-close" onclick="App.closeModal('admin-login')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon modal-icon-admin"><i class="fas fa-user-shield"></i></div>
+                <h2>Admin Login</h2>
+                <p>College staff access only</p>
+            </div>
+            <form id="form-admin-login" onsubmit="App.handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="admin-username" placeholder="Enter admin username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Admin Login <i
+                        class="fas fa-arrow-right"></i></button>
+                <div class="modal-footer-text">
+                    <a href="javascript:void(0)" onclick="App.switchModal('admin-login','login')"><i
+                            class="fas fa-arrow-left"></i> Back to Student Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
